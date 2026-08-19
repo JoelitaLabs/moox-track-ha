@@ -57,10 +57,10 @@ from .const import (
     ATTR_GEOFENCE,
     ATTR_LATITUDE,
     ATTR_LONGITUDE,
+    ATTR_MOOX_TRACK_ID,
     ATTR_MOTION,
     ATTR_SPEED,
     ATTR_STATUS,
-    ATTR_moox_track_ID,
     ATTR_TRACKER,
     CONF_MAX_ACCURACY,
     CONF_SKIP_ACCURACY_ON,
@@ -300,7 +300,7 @@ class moox_trackScanner:
                 ATTR_SPEED: position.speed,
                 ATTR_ALTITUDE: position.altitude,
                 ATTR_MOTION: position.attributes.get("motion", False),
-                ATTR_moox_track_ID: device.id,
+                ATTR_MOOX_TRACK_ID: device.id,
                 ATTR_GEOFENCE: next(
                     (
                         geofence.name
@@ -334,7 +334,7 @@ class moox_trackScanner:
                 _LOGGER.debug(
                     "Excluded position by accuracy filter: %f (%s)",
                     accuracy,
-                    attr[ATTR_moox_track_ID],
+                    attr[ATTR_MOOX_TRACK_ID],
                 )
                 continue
 
